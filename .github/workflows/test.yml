@@ -1,12 +1,24 @@
-name: Test Windows Install
+name: Test Clams Install
 on: workflow_dispatch
 jobs:
-  test:
+  windows:
+    name: Windows (x64)
     runs-on: windows-latest
     steps:
       - name: Run installer
         run: powershell -c "irm https://clams.tech/install.ps1 | iex"
       - name: Add clams to PATH
         run: echo "$env:USERPROFILE\.clams\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+      - name: Verify
+        run: clams --version
+
+  linux:
+    name: Linux (x64)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run installer
+        run: curl -fsSL https://clams.tech/install.sh | sh
+      - name: Add clams to PATH
+        run: echo "$HOME/.clams/bin" >> "$GITHUB_PATH"
       - name: Verify
         run: clams --version

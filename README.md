@@ -1,17 +1,16 @@
-# windows-tester
+# clams-install-tester
 
-Smoke-tests the Windows PowerShell installer for [Clams](https://clams.tech) on a fresh GitHub Actions `windows-latest` runner.
+Smoke-tests the [Clams](https://clams.tech) installers on fresh GitHub Actions runners (`windows-latest` and `ubuntu-latest`).
 
 ## What it runs
 
-1. `powershell -c "irm https://clams.tech/install.ps1 | iex"`
-2. Adds `%USERPROFILE%\.clams\bin` to `PATH`
-3. Verifies `clams --version`
+- **Windows:** `powershell -c "irm https://clams.tech/install.ps1 | iex"` then `clams --version`
+- **Linux:** `curl -fsSL https://clams.tech/install.sh | sh` then `clams --version`
 
 ## Run it
 
-Trigger **Test Windows Install** from the GitHub Actions tab, or run:
+Trigger **Test Clams Install** from the GitHub Actions tab, or run:
 
 ```sh
-gh workflow run test.yml -R johngribbin/windows-tester
+gh workflow run test.yml
 ```
