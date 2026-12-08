@@ -5,7 +5,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Run installer
-        run: powershell -c "irm clams.tech/install.ps1 | iex"
+        run: powershell -c "irm https://clams.tech/install.ps1 | iex"
       - name: Add clams to PATH
         run: echo "$env:USERPROFILE\.clams\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
       - name: Verify
